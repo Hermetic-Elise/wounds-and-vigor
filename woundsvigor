@@ -1,0 +1,217 @@
+wounds-and-vigor/
+│
+├── module.json
+├── README.md
+├── LICENSE
+├── CHANGELOG.md
+│
+├── lang/
+│   └── en.json
+│
+├── scripts/
+│   ├── init.js
+│   ├── constants.js
+│   ├── settings.js
+│   ├── api.js
+│   └── hooks.js
+│
+├── styles/
+│   └── wounds-and-vigor.css
+│
+└── templates/
+
+{
+  "id": "wounds-and-vigor",
+  "title": "Caelistis Wounds & Vigor",
+  "description": "Implements the Pathfinder 1e Wounds & Vigor variant with optional Caelistis rule modifications.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13",
+    "maximum": "13"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf1",
+        "type": "system",
+        "compatibility": {
+          "minimum": "11.11",
+          "verified": "11.11"
+        }
+      }
+    ]
+  },
+  "authors": [
+    {
+      "name": "Hermetic-Elise"
+    }
+  ],
+  "esmodules": [
+    "scripts/init.js"
+  ],
+  "styles": [
+    "styles/wounds-and-vigor.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "manifest": "",
+  "download": "",
+  "url": "",
+  "license": "MIT"
+}
+
+import "./constants.js";
+import "./settings.js";
+import "./api.js";
+import "./hooks.js";
+
+Hooks.once("init", () => {
+
+    console.log("Caelistis Wounds & Vigor | Initializing");
+
+    game.caelistisWV = {};
+
+});
+
+Hooks.once("ready", () => {
+
+    console.log("Caelistis Wounds & Vigor | Ready");
+
+});
+
+export const MODULE_ID = "wounds-and-vigor";
+
+export const CREATURE_TYPES = {
+
+    LIVING: "living",
+
+    UNDEAD: "undead",
+
+    CONSTRUCT: "construct",
+
+    SWARM: "swarm"
+
+};
+
+export const DEFAULTS = {
+
+    profile: "caelistis",
+
+    debug: false
+
+};
+
+import { MODULE_ID } from "./constants.js";
+
+Hooks.once("init", () => {
+
+    game.settings.register(MODULE_ID, "ruleProfile", {
+
+        name: "Rule Profile",
+
+        hint: "Select which Wounds & Vigor ruleset to use.",
+
+        scope: "world",
+
+        config: true,
+
+        type: String,
+
+        choices: {
+
+            standard: "Standard",
+
+            caelistis: "Caelistis",
+
+            custom: "Custom"
+
+        },
+
+        default: "caelistis"
+
+    });
+
+    game.settings.register(MODULE_ID, "debugMode", {
+
+        name: "Debug Logging",
+
+        hint: "Print detailed calculations to the console.",
+
+        scope: "world",
+
+        config: true,
+
+        type: Boolean,
+
+        default: false
+
+    });
+
+});
+
+Hooks.once("ready", () => {
+
+    game.caelistisWV.version = "0.1.0";
+
+    game.caelistisWV.log = function (...args) {
+
+        if (!game.settings.get("wounds-and-vigor", "debugMode")) {
+
+            return;
+
+        }
+
+        console.log("WV:", ...args);
+
+    };
+
+});
+Hooks.once("ready", () => {
+
+    Hooks.on("updateActor", (actor) => {
+
+        game.caelistisWV.log("Actor updated:", actor.name);
+
+    });
+
+});
+
+{
+    "WV.ModuleName": "Caelistis Wounds & Vigor"
+}
+
+.wv-resource {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+# Caelistis Wounds & Vigor
+
+A Foundry VTT module implementing the Pathfinder 1e Wounds & Vigor variant, including the Caelistis campaign modifications.
+
+## Current Status
+
+Early development.
+
+Target Platform
+
+Foundry VTT v13 Build 351
+
+PF1 System 11.11
+
+
+# Changelog
+
+## 0.1.0
+
+- Initial project structure.
+
+MIT License
